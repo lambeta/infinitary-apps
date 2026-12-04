@@ -1,4 +1,6 @@
+import { asksOwnFolderSignIn } from "@shared/accounts";
 import type { Card } from "@shared/cards";
+import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import * as m from "@shared/i18n/messages.generated";
 import {
   claudeOwnFolderCard,
@@ -40,8 +42,8 @@ export type ClaudeAccountCardsOptions = {
   organization: (accountId: string) => string | undefined;
   /** Whether the account still runs on the Terminal's login (`AccountBinding` `default-login`). */
   onTerminalLogin: (accountId: string) => boolean;
-  /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
-  onAccess: (accountId: string) => boolean;
+  /** Where the account's access set up for Claude Code comes from, when it runs on one rather than a sign-in. */
+  accessOf: (accountId: string) => ClaudeAccessSource | undefined;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
   spent: (accountId: string) => boolean;
   /** The titles of this Mac's started tasks still bound to the account that do not move by themselves. */
@@ -116,11 +118,12 @@ export class ClaudeAccountCards {
   }
 
   private asksToMove(account: { id: string; enabled: boolean }): boolean {
-    return (
-      account.enabled &&
-      this.options.onTerminalLogin(account.id) &&
-      !this.options.onAccess(account.id)
-    );
+    const access = this.options.accessOf(account.id);
+    return asksOwnFolderSignIn({
+      enabled: account.enabled,
+      ...(this.options.onTerminalLogin(account.id) ? { claudeLogin: "terminal" as const } : {}),
+      ...(access ? { access } : {}),
+    });
   }
 
   private syncSwitch(from: string, enabled: boolean, label: (id: string) => string): void {

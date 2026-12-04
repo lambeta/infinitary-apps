@@ -1319,11 +1319,18 @@ export class CrewTurns {
     const record = this.core.options.tasks.get(task.id);
     if (!record || TaskService.isClosed(record) || this.core.tasks.get(task.id) !== task) return;
     const access = this.accessOf(task);
+    // The account its turns were served by, by the key its row is found by.
+    const account = this.core.ladder.accountOf(task.id);
     this.core.cards.hostCards.addAuthDecisionCard(
       crewSignInCardId(task.id),
       task.title,
       this.signInCardBody(task),
-      { taskId: task.id, ...(move ? { move } : {}), ...(access ? { access } : {}) },
+      {
+        taskId: task.id,
+        ...(account ? { account } : {}),
+        ...(move ? { move } : {}),
+        ...(access ? { access } : {}),
+      },
     );
   }
 

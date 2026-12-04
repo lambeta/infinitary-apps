@@ -29,7 +29,7 @@ function world() {
     accounts: () => state.accounts,
     organization: (id) => state.organizations[id],
     onTerminalLogin: (id) => state.terminal.has(id),
-    onAccess: (id) => state.access.has(id),
+    accessOf: (id) => (state.access.has(id) ? "organization" : undefined),
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
     waitingApart: (id) => state.apart.get(id) ?? [],

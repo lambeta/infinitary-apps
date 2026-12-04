@@ -74,7 +74,7 @@ export function startClaudeAccountCards(deps: {
     accounts: () => vault.list(CLAUDE_PROVIDER_ID),
     organization: (accountId) => vault.organizationSync(accountId),
     onTerminalLogin: (accountId) => vault.binding(accountId).via === "default-login",
-    onAccess: (accountId) => vault.accessSync(accountId) !== undefined,
+    accessOf: (accountId) => vault.accessSync(accountId),
     spent,
     waitingOn: (accountId) =>
       startedOn(accountId)

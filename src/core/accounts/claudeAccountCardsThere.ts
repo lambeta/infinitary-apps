@@ -1,4 +1,4 @@
-import { standingCutOff } from "@shared/accounts";
+import { asksOwnFolderSignIn, standingCutOff } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import type { Said } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -124,8 +124,7 @@ export class ClaudeAccountCardsThere {
         if (account.providerId !== CLAUDE_PROVIDER_ID) continue;
         const key = accountKey(device.deviceId, account.id);
         listed.add(key);
-        const legacy =
-          account.enabled && account.claudeLogin === "terminal" && account.access === undefined;
+        const legacy = asksOwnFolderSignIn(account);
         if (legacy && !this.askedToMove.has(key)) {
           this.askedToMove.add(key);
           this.options.cards.raiseHostCard(

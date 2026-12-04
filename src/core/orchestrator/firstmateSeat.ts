@@ -1265,7 +1265,7 @@ export class FirstmateSeat {
         FIRSTMATE_SIGN_IN_CARD_ID,
         "firstmate",
         this.signInCardBody(),
-        access ? { access } : undefined,
+        { ...(account ? { account } : {}), ...(access ? { access } : {}) },
       );
       return;
     }
