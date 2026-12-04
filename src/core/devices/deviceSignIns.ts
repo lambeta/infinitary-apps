@@ -100,7 +100,9 @@ export type DeviceSignInsOptions = {
   /**
    * A sign-in of one of a computer's accounts ended, done or not: a Claude
    * account it left on the Terminal's login is asked again
-   * (`ClaudeAccountCards.signInEnded`).
+   * (`ClaudeAccountCards.signInEnded`). One that signed in is told once the
+   * computer's next report is heard, which says what the sign-in changed;
+   * the report before it still names the account as it was.
    */
   accountSignInEnded?: (deviceId: string, accountId: string) => void;
   /**
@@ -140,6 +142,8 @@ export class DeviceSignIns {
   /** Each saved-reset use waiting for its end, by its flow's id. */
   private readonly uses = new Map<string, (step: Extract<SignInStep, { kind: "ended" }>) => void>();
   /** Each Use saved resets on their own switch turning on there, waiting for its end: it uses no reset. */
+  /** Each computer's accounts signed in there whose ends wait for its next report. */
+  private readonly endedBeforeReport = new Map<string, Set<string>>();
   private readonly switching = new Map<
     string,
     (step: Extract<SignInStep, { kind: "ended" }>) => void
@@ -1013,6 +1017,7 @@ export class DeviceSignIns {
     this.push();
     this.options.emit("inf:models:changed", { ok: true });
     this.options.changed?.(deviceId);
+    this.reported(deviceId);
     return { ok: true };
   }
 
@@ -1077,6 +1082,7 @@ export class DeviceSignIns {
           if (parsed.success) {
             this.options.emit("inf:models:changed", { ok: true });
             this.options.changed?.(deviceId);
+            this.reported(deviceId);
           } else {
             this.options.unanswered?.(deviceId);
           }
@@ -1130,8 +1136,14 @@ export class DeviceSignIns {
     this.switching.delete(signInId);
     use?.(step);
     turned?.(step);
-    if (running.accountId && !use && !turned)
-      this.options.accountSignInEnded?.(running.deviceId, running.accountId);
+    if (running.accountId && !use && !turned) {
+      if (step.outcome !== "signed-in")
+        this.options.accountSignInEnded?.(running.deviceId, running.accountId);
+      else {
+        const waiting = this.endedBeforeReport.get(running.deviceId) ?? new Set<string>();
+        this.endedBeforeReport.set(running.deviceId, waiting.add(running.accountId));
+      }
+    }
     // A saved reset used, or the switch turned on, there signed nothing new in; each says what it came to.
     if (step.outcome === "signed-in" && !use && !turned)
       this.options.broadcastEvent({
@@ -1140,6 +1152,13 @@ export class DeviceSignIns {
         who: this.who(running.deviceId),
         provider: running.name ?? catalogEntry(running.providerId)?.name ?? running.providerId,
       });
+  }
+
+  private reported(deviceId: string): void {
+    const ended = this.endedBeforeReport.get(deviceId);
+    if (!ended) return;
+    this.endedBeforeReport.delete(deviceId);
+    for (const accountId of ended) this.options.accountSignInEnded?.(deviceId, accountId);
   }
 
   private tell(signInId: string, running: Running, step: SignInStep): void {
