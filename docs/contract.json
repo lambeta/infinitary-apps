@@ -140114,6 +140114,10 @@
             },
             "notOpened": {
               "type": "string"
+            },
+            "leftOut": {
+              "type": "boolean",
+              "const": true
             }
           }
         }
