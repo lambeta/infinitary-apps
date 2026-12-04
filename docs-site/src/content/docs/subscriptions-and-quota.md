@@ -53,6 +53,7 @@ When only an account there of the other kind has allowance, your first mate offe
 
 A Claude account connected there before this keeps the terminal's sign-in, with **Claude sign-in on** and that computer's name under its name.
 Your first mate asks once on a card to sign it in once more: press **Sign in**, open the link and paste the code, and the account moves into a folder of its own there.
+If you put the card away first, the account keeps its own **Sign in** on its row there.
 See [A computer that runs work](/your-other-computers/#a-computer-that-runs-work).
 
 Each Claude account must be your own subscription.

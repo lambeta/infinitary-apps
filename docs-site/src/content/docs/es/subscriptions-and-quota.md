@@ -1,5 +1,5 @@
 ---
-source: 92294fbc919dd141
+source: 63051ff605ca3199
 title: Suscripciones y asignación
 description: Cómo agregar tus suscripciones de IA, leer cuánto queda de la asignación de tu plan y qué hace tu tripulación cuando se agota.
 ---
@@ -54,6 +54,7 @@ Cuando solo una cuenta de ahí del otro tipo tiene asignación, tu primer oficia
 
 Una cuenta de Claude conectada ahí antes de esto conserva el inicio de sesión de la terminal, con **inicio de sesión de Claude de** y el nombre de esa computadora bajo su nombre.
 Tu primer oficial te pide una vez en una tarjeta que vuelvas a iniciar sesión con ella: pulsa **Iniciar sesión**, abre el enlace y pega el código, y la cuenta pasa a una carpeta propia ahí.
+Si apartas la tarjeta antes, la cuenta conserva su propio **Iniciar sesión** en su fila ahí.
 Consulta [Una computadora que hace trabajo](/es/your-other-computers/#a-computer-that-runs-work).
 
 Cada cuenta de Claude debe ser tu propia suscripción.

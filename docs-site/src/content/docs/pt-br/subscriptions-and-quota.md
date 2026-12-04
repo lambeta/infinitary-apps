@@ -1,5 +1,5 @@
 ---
-source: 92294fbc919dd141
+source: 63051ff605ca3199
 title: Assinaturas e franquia
 description: Como adicionar suas assinaturas de IA, ver quanto ainda resta da franquia do seu plano e o que sua tripulação faz quando ela acaba.
 ---
@@ -54,6 +54,7 @@ Quando só uma conta dali do outro tipo tem franquia, seu imediato oferece em um
 
 Uma conta do Claude conectada ali antes disso mantém o login do terminal, com **login do Claude em** e o nome desse computador abaixo do nome.
 Seu imediato pede uma vez em um cartão que você faça login nela de novo: aperte **Entrar**, abra o link e cole o código, e a conta passa para uma pasta própria ali.
+Se você deixar o cartão de lado antes, a conta mantém o próprio **Entrar** na linha dela ali.
 Veja [Um computador que roda trabalho](/pt-br/your-other-computers/#a-computer-that-runs-work).
 
 Cada conta do Claude precisa ser uma assinatura sua.

@@ -1,5 +1,5 @@
 ---
-source: 92294fbc919dd141
+source: 63051ff605ca3199
 title: Abos und Kontingent
 description: Wie du deine KI-Abos hinzufügst, das Kontingent deines Tarifs ablesen kannst und was deine Crew tut, wenn es aufgebraucht ist.
 ---
@@ -54,6 +54,7 @@ Hat dort nur ein Konto der anderen Art noch Kontingent, bietet dir dein erster O
 
 Ein Claude-Konto, das dort schon vorher verbunden war, behält die Anmeldung des Terminals, mit **Claude-Anmeldung auf** und dem Namen dieses Computers unter seinem Namen.
 Dein erster Offizier fragt einmal auf einer Karte, es noch einmal anzumelden: Drück **Anmelden**, öffne den Link und füge den Code ein, und das Konto zieht dort in einen eigenen Ordner um.
+Legst du die Karte vorher weg, behält das Konto dort in seiner Zeile sein eigenes **Anmelden**.
 Siehe [Ein Computer, der Arbeit ausführt](/de/your-other-computers/#a-computer-that-runs-work).
 
 Jedes Claude-Konto muss dein eigenes Abo sein.

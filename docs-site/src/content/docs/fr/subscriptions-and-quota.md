@@ -1,5 +1,5 @@
 ---
-source: 92294fbc919dd141
+source: 63051ff605ca3199
 title: Abonnements et allocation
 description: Comment ajouter vos abonnements d’IA, voir ce qui reste de l’allocation de votre forfait, et ce que fait votre équipage quand elle est épuisée.
 ---
@@ -54,6 +54,7 @@ Quand seul un compte de l’autre type sur cet ordinateur a de l’allocation, v
 
 Un compte Claude connecté sur cet ordinateur avant cela garde la connexion du terminal, avec **connexion Claude de** et le nom de cet ordinateur sous son nom.
 Votre second vous demande une fois sur une carte de le connecter à nouveau : appuyez sur **Se connecter**, ouvrez le lien et collez le code, et le compte passe dans un dossier qui lui est propre sur cet ordinateur.
+Si vous mettez la carte de côté avant, le compte garde son propre bouton **Se connecter** sur sa ligne.
 Voir [Un ordinateur qui exécute le travail](/fr/your-other-computers/#a-computer-that-runs-work).
 
 Chaque compte Claude doit être votre propre abonnement.
