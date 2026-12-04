@@ -18956,6 +18956,9 @@
                           "plan": {
                             "type": "string"
                           },
+                          "organization": {
+                            "type": "string"
+                          },
                           "claudeLogin": {
                             "type": "string",
                             "enum": [
@@ -39117,6 +39120,9 @@
             "plan": {
               "type": "string"
             },
+            "organization": {
+              "type": "string"
+            },
             "claudeLogin": {
               "type": "string",
               "enum": [
@@ -39301,6 +39307,9 @@
           "plan": {
             "type": "string"
           },
+          "organization": {
+            "type": "string"
+          },
           "claudeLogin": {
             "type": "string",
             "enum": [
@@ -39474,6 +39483,9 @@
             "type": "string"
           },
           "plan": {
+            "type": "string"
+          },
+          "organization": {
             "type": "string"
           },
           "claudeLogin": {
@@ -118519,6 +118531,9 @@
                     "plan": {
                       "type": "string"
                     },
+                    "organization": {
+                      "type": "string"
+                    },
                     "claudeLogin": {
                       "type": "string",
                       "enum": [
@@ -136014,6 +136029,9 @@
                           "plan": {
                             "type": "string"
                           },
+                          "organization": {
+                            "type": "string"
+                          },
                           "claudeLogin": {
                             "type": "string",
                             "enum": [
@@ -137934,6 +137952,9 @@
                             "type": "string"
                           },
                           "plan": {
+                            "type": "string"
+                          },
+                          "organization": {
                             "type": "string"
                           },
                           "claudeLogin": {
@@ -142606,6 +142627,9 @@
                     "type": "string"
                   },
                   "plan": {
+                    "type": "string"
+                  },
+                  "organization": {
                     "type": "string"
                   },
                   "claudeLogin": {
