@@ -17761,6 +17761,9 @@ ${events}` : prompt;
      */
     modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
   });
+  function asksOwnFolderSignIn(account) {
+    return account.enabled && account.claudeLogin === "terminal" && account.access === void 0;
+  }
   function standingCutOff(account, now) {
     const cutOff = account.cutOff;
     if (!cutOff) return void 0;
@@ -20366,6 +20369,11 @@ ${events}` : prompt;
       return feedCareReviewed();
     }
   };
+  function orderedAccounts(accounts, providers) {
+    const order = new Map(providers.map((provider, index) => [provider.id, index]));
+    const place = (account) => order.get(account.providerId) ?? Number.MAX_SAFE_INTEGER;
+    return [...accounts].sort((a, b) => place(a) - place(b) || a.createdAt - b.createdAt);
+  }
   const PACE_TONES = {
     ahead: "warn",
     on_pace: "accent",
@@ -20757,6 +20765,14 @@ ${events}` : prompt;
     return lowest ? runwayVerdict(lowest.runway, now, false) : void 0;
   }
   function rowView(account, row, now) {
+    return ownFolderSignIn(readRow(account, row, now), account);
+  }
+  function ownFolderSignIn(view, account) {
+    if (view.signIn || account.detail || !asksOwnFolderSignIn(account)) return view;
+    if (account.providerId !== CLAUDE_PROVIDER_ID) return view;
+    return { ...view, signIn: true };
+  }
+  function readRow(account, row, now) {
     const kind = rowKind(account, row);
     const identity = account.identity ?? row?.account;
     const plan = account.plan ?? row?.plan;
@@ -21510,12 +21526,8 @@ ${events}` : prompt;
   }
   function intelligencePage(input) {
     const { accounts, snapshot, providers, devices, home, now } = input;
-    const order = new Map(providers.map((provider, index) => [provider.id, index]));
     const nameIn = (list) => (id) => list.find((provider) => provider.id === id)?.name ?? providers.find((provider) => provider.id === id)?.name ?? catalogEntry(id)?.name ?? (isCustomApiProvider(id) ? settingsGeneralCustomApi() : id);
-    const ordered = [...accounts].sort(
-      (a, b) => (order.get(a.providerId) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.providerId) ?? Number.MAX_SAFE_INTEGER) || a.createdAt - b.createdAt
-    );
-    const homeRows = ordered.map(
+    const homeRows = orderedAccounts(accounts, providers).map(
       (account) => accountRow(
         account,
         snapshot,
@@ -21535,7 +21547,10 @@ ${events}` : prompt;
       ...devices.map((device) => {
         const place = wordedPlace(signInPlace(device));
         const note = awayNote(device);
-        const rows = (device.signIns?.accounts ?? []).map(
+        const rows = orderedAccounts(
+          device.signIns?.accounts ?? [],
+          device.signIns?.providers ?? []
+        ).map(
           (account) => accountRow(
             account,
             device.signIns?.quota,
