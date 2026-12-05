@@ -1,5 +1,41 @@
 ---
-source: 92294fbc919dd141
+source:
+  start:
+    "d12644a3b9a4eb38"
+  "#add-a-subscription":
+    "ef953b053cf8d858"
+  "#name-your-accounts":
+    "d61ab5e07429961c"
+  "#more-than-one-claude-subscription":
+    "37dc88557760d82a"
+  "#your-google-ai-plan-through-antigravity":
+    "306bcbaaae02f415"
+  "#read-your-plans-allowance":
+    "27015ce5146dfe6a"
+  "#amazon-bedrock-through-your-organization":
+    "7018e53e6dc805ec"
+  "#choose-which-account-does-what":
+    "c71000b051e4af11"
+  "#new-models":
+    "b1f2cf4c64080fe7"
+  "#when-an-allowance-runs-out":
+    "16dffff33b0481de"
+  "#saved-codex-resets":
+    "3df18a1eafaf612a"
+  "#sign-in-again":
+    "1af6c641f8b796b4"
+  "#custom-api":
+    "77daca82a3b2677b"
+  "#reasoning-on-your-own-server":
+    "28f6c279b125e597"
+  "#connections-from-a-file":
+    "db93c0184ee2b71b"
+  "#on-your-other-computers":
+    "4687a2d45ad0cb59"
+  "#usage":
+    "0009a8c122a35cd2"
+  "#long-conversations":
+    "929a6d93f00adcc5"
 title: 구독과 사용 한도
 description: AI 구독을 추가하는 방법, 요금제의 사용 한도가 얼마나 남았는지 읽는 방법, 그리고 다 썼을 때 선원들이 하는 일이에요.
 ---

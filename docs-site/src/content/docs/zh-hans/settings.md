@@ -1,5 +1,21 @@
 ---
-source: dd6b8efde550769e
+source:
+  start:
+    "7c080db9059e33bf"
+  "#the-sections":
+    "acc8f324980df860"
+  "#general":
+    "6c70beb65358a6aa"
+  "#appearance":
+    "0e34aa04ee4bdd66"
+  "#fonts":
+    "1aabbfb466bd221d"
+  "#language":
+    "c06f4dfe109a9ae2"
+  "#sound":
+    "50df0b99c18074e5"
+  "#runbooks":
+    "c087bb55ce4698c1"
 title: 设置
 description: 设置的每个分区里有什么，其中“通用”和“外观”在这里详细说明，其余分区附有链接。
 ---
